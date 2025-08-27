@@ -24,8 +24,8 @@ const Projects = () => {
       description: 'An immersive, interactive portfolio website showcasing cutting-edge web development skills and innovative projects. Built with React, Tailwind CSS, and Framer Motion for stunning animations. Features dark mode toggle, responsive design, smooth scrolling, and dynamic project filtering. Optimized for performance with lazy loading and modern web standards. Includes a contact form powered by Email.js for seamless communication.',
       image: <img src={LogoPP} alt="Personal Portfolio" />,
       technologies: ['JavaScript', 'React', 'Redux', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'Email.js'],
-      githubUrl: 'https://github.com/yourusername/portfolio',
-      liveUrl: 'https://your-portfolio.netlify.app',
+      githubUrl: 'https://github.com/Abhisek1233/my_prortfolio',
+      liveUrl: 'https://my-prortfolio-i5qc.vercel.app/',
     },
     {
       id: 3,
