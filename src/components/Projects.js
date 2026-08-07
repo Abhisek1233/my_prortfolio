@@ -24,7 +24,7 @@ const Projects = () => {
       title: ' MediEz– Clinic Management System',
       description: 'A comprehensive clinic management system designed to streamline patient management, appointment scheduling, and medical record keeping. Built with React, Node.js, Express.js, and MongoDB. Features include user authentication, appointment booking, and patient record management.',
       image: <img src={CMS} alt="Clinic Management System" style={{ width: '45%', height: '10%!important' }} />,
-      technologies: ['JavaScript', 'React', 'Node.js', 'Express.js', 'MongoDB', 'Rest API', 'Tailwind CSS', 'Web Socket', 'JWT', 'Dynamic PDF'],
+      technologies: ['JavaScript', 'React', 'Node.js', 'Express.js', 'MongoDB', 'REST API', 'Tailwind CSS', 'Web Socket', 'JWT', 'Dynamic PDF'],
       githubUrl: 'https://github.com/yourusername/todo-app',
       liveUrl: 'https://cms-frontend-blue.vercel.app/',
     },
@@ -42,7 +42,7 @@ const Projects = () => {
       title: 'Compiler App',
       description: 'A versatile online code runner and mini IDE supporting multiple programming languages. Write, compile, and execute snippets in a clean web workspace with I/O panels and saved sessions. Built with React and Tailwind, it showcases API integration, async JavaScript, rate-limited execution, and sandboxes. Includes templates, shortcuts, and more.',
       image: <img src={Compiler} alt="Compiler App" style={{ width: '100%', height: '10%' }} />,
-      technologies: ['JavaScript', 'HTML', 'CSS', 'WebAssembly', 'React', 'Express.js', 'Node.js', 'Rest API', 'Web Socket'],
+      technologies: ['JavaScript', 'HTML', 'CSS', 'WebAssembly', 'React', 'Express.js', 'Node.js', 'REST API', 'Web Socket'],
       githubUrl: 'https://github.com/Abhisek1233/frontend',
       liveUrl: 'https://frontend-rouge-two-42.vercel.app/',
     },
@@ -122,7 +122,7 @@ const Projects = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
-        >
+        >f
           <motion.h2 
             className="text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl"
             whileHover={{ scale: 1.05 }}
