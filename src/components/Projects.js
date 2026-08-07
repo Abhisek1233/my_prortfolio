@@ -10,7 +10,7 @@ import Note from '../asstes/noteApp.png';
 const Projects = () => {
   const projects = [
         {
-      id: 2,
+      id: 1,
       title: 'NEET CBT – NTA Pattern Mock Exam & AI Proctoring Platform',
       description: 'An authentic NTA-pattern Computer-Based Test (CBT) mock exam portal for NEET UG aspirants featuring 200-question paper formats, Section A & B choices, live Google Gemini AI question generation, real-time camera/mic proctoring telemetry, AI medical college rank predictor, study squads, and PostgreSQL database storage.',
       image: <img src={NEETCBT} alt="NEET CBT Platform" style={{ width: '45%', height: '10%!important' }} />,
@@ -19,7 +19,7 @@ const Projects = () => {
       liveUrl: 'https://neet-cbt-platform.vercel.app/',
     },
     {
-      id: 1,
+      id: 2,
       title: ' MediEz– Clinic Management System',
       description: 'A comprehensive clinic management system designed to streamline patient management, appointment scheduling, and medical record keeping. Built with React, Node.js, Express.js, and MongoDB. Features include user authentication, appointment booking, and patient record management.',
       image: <img src={CMS} alt="Clinic Management System" style={{ width: '45%', height: '10%!important' }} />,
@@ -28,7 +28,7 @@ const Projects = () => {
       liveUrl: 'https://cms-frontend-blue.vercel.app/',
     },
     {
-      id: 2,
+      id: 3,
       title: 'Personal Portfolio',
       description: 'An immersive, interactive portfolio website showcasing cutting-edge web development skills and innovative projects. Built with React, Tailwind CSS, and Framer Motion for stunning animations. Features dark mode toggle, responsive design, smooth scrolling, and dynamic project filtering. Optimized for performance with lazy loading and modern web standards. Includes a contact form powered by Email.js for seamless communication.',
       image: <img src={LogoPP} alt="Personal Portfolio" />,
@@ -37,7 +37,7 @@ const Projects = () => {
       liveUrl: 'https://my-prortfolio-i5qc.vercel.app/',
     },
     {
-      id: 3,
+      id: 4,
       title: 'Compiler App',
       description: 'A versatile online code runner and mini IDE supporting multiple programming languages. Write, compile, and execute snippets in a clean web workspace with I/O panels and saved sessions. Built with React and Tailwind, it showcases API integration, async JavaScript, rate-limited execution, and sandboxes. Includes templates, shortcuts, and more.',
       image: <img src={Compiler} alt="Compiler App" style={{ width: '100%', height: '10%' }} />,
@@ -47,7 +47,7 @@ const Projects = () => {
     },
     
     {
-      id: 4,
+      id: 5,
       title: 'Simple Note App',
       description: 'An intelligent, collaborative note-taking app designed for real-time synchronization and productivity. Built with Next.js, Firebase, and Google\'s Gemini AI. Features include AI-generated tags, secure note sharing, rich text editing, and robust offline support. Utilizes Firebase for real-time data synchronization and Google Cloud Functions for serverless operations.',
       image: <img src={Note} alt="Simple Note App" style={{ width: '100%' }} />,
@@ -57,7 +57,7 @@ const Projects = () => {
     },
     
     {
-      id: 5,
+      id: 6,
       title: 'Learnly (School Management System)',
       description: 'A functional school management system built with JavaScript, Node.js, Express.js, MongoDB, React. Supports basic CRUD operations and features a clean, user-friendly interface. One of my early projects to practice DOM manipulation.',
       image: <img src={Logo} alt="Learnly (School Management System)" style={{ width: '390px' }} />,
@@ -66,7 +66,7 @@ const Projects = () => {
       liveUrl: 'https://school-management-system-frontend-zeta.vercel.app/',
     },
     {
-      id: 6,
+      id: 7,
       title: 'Weather App',
       description: 'A simple weather application that fetches data from OpenWeatherMap API. Users can search for weather information by city name. Built to practice API integration and async JavaScript. Features include current weather conditions, temperature, humidity, and wind speed. Responsive design with a clean, modern interface.',
       image: <img src={Weather} alt="Weather App" style={{ width: '100%', height: '10%' }} />,
