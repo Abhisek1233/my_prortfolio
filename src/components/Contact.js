@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import emailjs from 'emailjs-com';
-import { Mail, Phone, MapPin, Send, MessageCircle, Linkedin, Github } from 'lucide-react';
+import emailjs from '@emailjs/browser';
+import { Mail, Phone, MapPin, Send, MessageCircle, Linkedin, Github, ExternalLink } from 'lucide-react';
 import { emailJSConfig } from '../config/emailjs';
 
 const Contact = () => {
@@ -13,7 +13,7 @@ const Contact = () => {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState('');
+  const [submitStatus, setSubmitStatus] = useState(''); // 'success' | 'mailto' | 'error'
 
   const handleChange = (e) => {
     setFormData({
@@ -22,30 +22,53 @@ const Contact = () => {
     });
   };
 
+  const openDirectEmail = (e) => {
+    if (e) e.preventDefault();
+    const mailtoSubject = encodeURIComponent(formData.subject ? `[Portfolio Contact] ${formData.subject}` : 'New Portfolio Contact Message');
+    const mailtoBody = encodeURIComponent(
+      `Name: ${formData.name || 'Not provided'}\nEmail: ${formData.email || 'Not provided'}\n\nMessage:\n${formData.message || 'Hello Abhisek!'}`
+    );
+    window.location.href = `mailto:abhisekbehera506@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitStatus('');
     
     try {
-      // Check if EmailJS is properly configured
-      if (emailJSConfig.serviceId === 'YOUR_SERVICE_ID') {
-        throw new Error('EmailJS not configured');
+      // Check if EmailJS is properly configured with valid non-placeholder keys
+      const isConfigured = 
+        emailJSConfig.serviceId && 
+        emailJSConfig.serviceId !== 'YOUR_SERVICE_ID' &&
+        emailJSConfig.serviceId !== 'your_service_id_here' &&
+        emailJSConfig.templateId &&
+        emailJSConfig.userId;
+
+      if (isConfigured) {
+        await emailjs.sendForm(
+          emailJSConfig.serviceId, 
+          emailJSConfig.templateId, 
+          e.target, 
+          emailJSConfig.userId
+        );
+        setSubmitStatus('success');
+        setFormData({ name: '', email: '', subject: '', message: '' });
+        return;
+      } else {
+        // Fallback: Open direct email client pre-filled with data
+        openDirectEmail();
+        setSubmitStatus('mailto');
+        setFormData({ name: '', email: '', subject: '', message: '' });
       }
-      
-      await emailjs.sendForm(
-        emailJSConfig.serviceId, 
-        emailJSConfig.templateId, 
-        e.target, 
-        emailJSConfig.userId
-      );
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
     } catch (error) {
       console.error('Email send error:', error);
-      setSubmitStatus('error');
+      // If EmailJS fails, use direct mailto fallback
+      openDirectEmail();
+      setSubmitStatus('mailto');
     } finally {
       setIsSubmitting(false);
-      setTimeout(() => setSubmitStatus(''), 5000);
+      setTimeout(() => setSubmitStatus(''), 6000);
     }
   };
 
@@ -238,23 +261,34 @@ const Contact = () => {
                 />
               </div>
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full btn-primary py-3 px-6 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSubmitting ? (
-                  <>
-                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <Send size={20} />
-                    Send Message
-                  </>
-                )}
-              </button>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="flex-1 btn-primary py-3 px-6 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send size={20} />
+                      Send Message
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={openDirectEmail}
+                  className="flex-1 btn-secondary py-3 px-6 flex items-center justify-center gap-2 text-center"
+                >
+                  <Mail size={20} />
+                  Open Email App
+                </button>
+              </div>
 
               {submitStatus === 'success' && (
                 <div className="p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg">
@@ -262,9 +296,16 @@ const Contact = () => {
                 </div>
               )}
 
+              {submitStatus === 'mailto' && (
+                <div className="p-4 bg-blue-100 border border-blue-400 text-blue-800 rounded-lg flex items-center gap-2">
+                  <ExternalLink size={18} />
+                  <span>Opening your mail app to send email to <strong>abhisekbehera506@gmail.com</strong>...</span>
+                </div>
+              )}
+
               {submitStatus === 'error' && (
                 <div className="p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
-                  Something went wrong. Please try again or contact me directly.
+                  Something went wrong. Click "Open Email App" to send directly to <strong>abhisekbehera506@gmail.com</strong>.
                 </div>
               )}
             </form>

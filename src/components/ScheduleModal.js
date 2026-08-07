@@ -29,11 +29,22 @@ const ScheduleModal = ({ isOpen, onClose }) => {
     setIsSubmitting(true);
     
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      const mailtoSubject = encodeURIComponent(`[Schedule Call] ${formData.topic || 'Call Request'} from ${formData.name}`);
+      const mailtoBody = encodeURIComponent(
+        `Hello Abhisek,\n\nI would like to schedule a call with you.\n\n` +
+        `Name: ${formData.name}\n` +
+        `Email: ${formData.email}\n` +
+        `Phone: ${formData.phone || 'N/A'}\n` +
+        `Preferred Date: ${formData.date}\n` +
+        `Preferred Time: ${formData.time}\n` +
+        `Duration: ${formData.duration} minutes\n` +
+        `Topic: ${formData.topic}\n\n` +
+        `Additional Message:\n${formData.message || 'N/A'}`
+      );
+      
+      window.location.href = `mailto:abhisekbehera506@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
       setSubmitStatus('success');
       
-      // Reset form after successful submission
       setTimeout(() => {
         setFormData({
           name: '',
@@ -47,7 +58,7 @@ const ScheduleModal = ({ isOpen, onClose }) => {
         });
         setSubmitStatus('');
         onClose();
-      }, 2000);
+      }, 3000);
     } catch (error) {
       setSubmitStatus('error');
     } finally {

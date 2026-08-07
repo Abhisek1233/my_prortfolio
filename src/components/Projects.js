@@ -23,7 +23,7 @@ const Projects = () => {
       id: 2,
       title: ' MediEz– Clinic Management System',
       description: 'A comprehensive clinic management system designed to streamline patient management, appointment scheduling, and medical record keeping. Built with React, Node.js, Express.js, and MongoDB. Features include user authentication, appointment booking, and patient record management.',
-      image: <img src={CMS} alt="Clinic Management System" style={{ width: '45%', height: '10%!important' }} />,
+      image: <img src={CMS} alt="Clinic Management System" style={{ width: '45%', height: '10%' }} />,
       technologies: ['JavaScript', 'React', 'Node.js', 'Express.js', 'MongoDB', 'REST API', 'Tailwind CSS', 'Web Socket', 'JWT', 'Dynamic PDF'],
       githubUrl: 'https://github.com/yourusername/todo-app',
       liveUrl: 'https://cms-frontend-blue.vercel.app/',
