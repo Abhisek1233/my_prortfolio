@@ -7,13 +7,14 @@ import LogoPP from '../asstes/LPP.webp';
 import Compiler from '../asstes/LPP.png';
 import Weather from '../asstes/weather.png';
 import Note from '../asstes/noteApp.png';
+import Note from '../asstes/NEETCBT.png';
 const Projects = () => {
   const projects = [
         {
       id: 1,
       title: 'NEET CBT – NTA Pattern Mock Exam & AI Proctoring Platform',
       description: 'An authentic NTA-pattern Computer-Based Test (CBT) mock exam portal for NEET UG aspirants featuring 200-question paper formats, Section A & B choices, live Google Gemini AI question generation, real-time camera/mic proctoring telemetry, AI medical college rank predictor, study squads, and PostgreSQL database storage.',
-      image: <img src={NEETCBT} alt="NEET CBT Platform" style={{ width: '45%', height: '10%!important' }} />,
+      image: <img src={NEETCBT} alt="NEET CBT Platform" style={{ width: '45%', height: '10%' }} />,
       technologies: ['JavaScript', 'React', 'Node.js', 'Express.js', 'PostgreSQL', 'Google Gemini AI', 'Tailwind CSS', 'WebRTC Telemetry', 'REST API', 'Vite'],
       githubUrl: 'https://github.com/Abhisek1233/neet-cbt-platform',
       liveUrl: 'https://neet-cbt-platform.vercel.app/',
