@@ -122,7 +122,7 @@ const Projects = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
-        >f
+        >
           <motion.h2 
             className="text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl"
             whileHover={{ scale: 1.05 }}
