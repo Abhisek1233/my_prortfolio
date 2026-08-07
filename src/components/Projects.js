@@ -10,11 +10,11 @@ import Note from '../asstes/noteApp.png';
 import NEETCBT from '../asstes/NEETCBT.png';
 const Projects = () => {
   const projects = [
-        {
+    {
       id: 1,
       title: 'NEET CBT – NTA Pattern Mock Exam & AI Proctoring Platform',
       description: 'An authentic NTA-pattern Computer-Based Test (CBT) mock exam portal for NEET UG aspirants featuring 200-question paper formats, Section A & B choices, live Google Gemini AI question generation, real-time camera/mic proctoring telemetry, AI medical college rank predictor, study squads, and PostgreSQL database storage.',
-      image: <img src={NEETCBT} alt="NEET CBT Platform" style={{ width: '45%', height: '10%' }} />,
+      image: NEETCBT,
       technologies: ['JavaScript', 'React', 'Node.js', 'Express.js', 'PostgreSQL', 'Google Gemini AI', 'Tailwind CSS', 'WebRTC Telemetry', 'REST API', 'Vite'],
       githubUrl: 'https://github.com/Abhisek1233/neet-cbt-platform',
       liveUrl: 'https://neet-cbt-platform.vercel.app/',
@@ -23,7 +23,7 @@ const Projects = () => {
       id: 2,
       title: ' MediEz– Clinic Management System',
       description: 'A comprehensive clinic management system designed to streamline patient management, appointment scheduling, and medical record keeping. Built with React, Node.js, Express.js, and MongoDB. Features include user authentication, appointment booking, and patient record management.',
-      image: <img src={CMS} alt="Clinic Management System" style={{ width: '45%', height: '10%' }} />,
+      image: CMS,
       technologies: ['JavaScript', 'React', 'Node.js', 'Express.js', 'MongoDB', 'REST API', 'Tailwind CSS', 'Web Socket', 'JWT', 'Dynamic PDF'],
       githubUrl: 'https://github.com/yourusername/todo-app',
       liveUrl: 'https://cms-frontend-blue.vercel.app/',
@@ -32,7 +32,7 @@ const Projects = () => {
       id: 3,
       title: 'Personal Portfolio',
       description: 'An immersive, interactive portfolio website showcasing cutting-edge web development skills and innovative projects. Built with React, Tailwind CSS, and Framer Motion for stunning animations. Features dark mode toggle, responsive design, smooth scrolling, and dynamic project filtering. Optimized for performance with lazy loading and modern web standards. Includes a contact form powered by Email.js for seamless communication.',
-      image: <img src={LogoPP} alt="Personal Portfolio" />,
+      image: LogoPP,
       technologies: ['JavaScript', 'React', 'Redux', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'Email.js'],
       githubUrl: 'https://github.com/Abhisek1233/my_prortfolio',
       liveUrl: 'https://my-prortfolio-i5qc.vercel.app/',
@@ -41,27 +41,25 @@ const Projects = () => {
       id: 4,
       title: 'Compiler App',
       description: 'A versatile online code runner and mini IDE supporting multiple programming languages. Write, compile, and execute snippets in a clean web workspace with I/O panels and saved sessions. Built with React and Tailwind, it showcases API integration, async JavaScript, rate-limited execution, and sandboxes. Includes templates, shortcuts, and more.',
-      image: <img src={Compiler} alt="Compiler App" style={{ width: '100%', height: '10%' }} />,
+      image: Compiler,
       technologies: ['JavaScript', 'HTML', 'CSS', 'WebAssembly', 'React', 'Express.js', 'Node.js', 'REST API', 'Web Socket'],
       githubUrl: 'https://github.com/Abhisek1233/frontend',
       liveUrl: 'https://frontend-rouge-two-42.vercel.app/',
     },
-    
     {
       id: 5,
       title: 'Simple Note App',
       description: 'An intelligent, collaborative note-taking app designed for real-time synchronization and productivity. Built with Next.js, Firebase, and Google\'s Gemini AI. Features include AI-generated tags, secure note sharing, rich text editing, and robust offline support. Utilizes Firebase for real-time data synchronization and Google Cloud Functions for serverless operations.',
-      image: <img src={Note} alt="Simple Note App" style={{ width: '100%' }} />,
+      image: Note,
       technologies: ['TypeScript', 'Next.js', 'Firebase', 'Google Cloud Functions', 'Express.js', 'Node.js'],
       githubUrl: 'https://github.com/Abhisek1233/Simple_Note_App',
       liveUrl: 'https://simple-note-app-beta.vercel.app/',
     },
-    
     {
       id: 6,
       title: 'Learnly (School Management System)',
       description: 'A functional school management system built with JavaScript, Node.js, Express.js, MongoDB, React. Supports basic CRUD operations and features a clean, user-friendly interface. One of my early projects to practice DOM manipulation.',
-      image: <img src={Logo} alt="Learnly (School Management System)" style={{ width: '390px' }} />,
+      image: Logo,
       technologies: ['JavaScript', 'HTML', 'CSS', 'Node.js', 'Express.js', 'MongoDB', 'React', 'JWT', 'Dynamic PDF'],
       githubUrl: 'https://github.com/Abhisek1233/School_Management_System_Frontend',
       liveUrl: 'https://school-management-system-frontend-zeta.vercel.app/',
@@ -70,7 +68,7 @@ const Projects = () => {
       id: 7,
       title: 'Weather App',
       description: 'A simple weather application that fetches data from OpenWeatherMap API. Users can search for weather information by city name. Built to practice API integration and async JavaScript. Features include current weather conditions, temperature, humidity, and wind speed. Responsive design with a clean, modern interface.',
-      image: <img src={Weather} alt="Weather App" style={{ width: '100%', height: '10%' }} />,
+      image: Weather,
       technologies: ['JavaScript', 'React', 'HTML', 'CSS', 'Weather API', 'Express.js', 'Node.js'],
       githubUrl: 'https://github.com/Abhisek1233/weather-app',
       liveUrl: 'https://weather-app-khaki-sigma-72.vercel.app/',
@@ -160,10 +158,12 @@ const Projects = () => {
               }}
               transition={{ duration: 0.3, ease: "easeOut" }}
             >
-              <div className="relative overflow-hidden">
-                <div className="bg-gradient-to-br from-primary-100 to-purple-100 flex items-center justify-center">
-                  {project.image }
-                </div>
+              <div className="relative overflow-hidden h-48 sm:h-52 bg-gradient-to-br from-primary-100 to-purple-100">
+                <img 
+                  src={project.image} 
+                  alt={project.title} 
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" 
+                />
               </div>
               
               <div className="p-6">
