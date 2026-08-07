@@ -15,6 +15,8 @@ const Projects = () => {
       title: 'NEET CBT – NTA Pattern Mock Exam & AI Proctoring Platform',
       description: 'An authentic NTA-pattern Computer-Based Test (CBT) mock exam portal for NEET UG aspirants featuring 200-question paper formats, Section A & B choices, live Google Gemini AI question generation, real-time camera/mic proctoring telemetry, AI medical college rank predictor, study squads, and PostgreSQL database storage.',
       image: NEETCBT,
+      containerClass: 'h-32 sm:h-36 bg-white dark:bg-gray-900',
+      imageClass: 'w-full h-full object-cover object-top',
       technologies: ['JavaScript', 'React', 'Node.js', 'Express.js', 'PostgreSQL', 'Google Gemini AI', 'Tailwind CSS', 'WebRTC Telemetry', 'REST API', 'Vite'],
       githubUrl: 'https://github.com/Abhisek1233/neet-cbt-platform',
       liveUrl: 'https://neet-cbt-platform.vercel.app/',
@@ -24,6 +26,8 @@ const Projects = () => {
       title: ' MediEz– Clinic Management System',
       description: 'A comprehensive clinic management system designed to streamline patient management, appointment scheduling, and medical record keeping. Built with React, Node.js, Express.js, and MongoDB. Features include user authentication, appointment booking, and patient record management.',
       image: CMS,
+      containerClass: 'h-44 sm:h-48 bg-gradient-to-br from-primary-100 to-purple-100 dark:from-gray-800 dark:to-gray-900',
+      imageClass: 'w-full h-full object-cover object-top',
       technologies: ['JavaScript', 'React', 'Node.js', 'Express.js', 'MongoDB', 'REST API', 'Tailwind CSS', 'Web Socket', 'JWT', 'Dynamic PDF'],
       githubUrl: 'https://github.com/yourusername/todo-app',
       liveUrl: 'https://cms-frontend-blue.vercel.app/',
@@ -33,6 +37,8 @@ const Projects = () => {
       title: 'Personal Portfolio',
       description: 'An immersive, interactive portfolio website showcasing cutting-edge web development skills and innovative projects. Built with React, Tailwind CSS, and Framer Motion for stunning animations. Features dark mode toggle, responsive design, smooth scrolling, and dynamic project filtering. Optimized for performance with lazy loading and modern web standards. Includes a contact form powered by Email.js for seamless communication.',
       image: LogoPP,
+      containerClass: 'h-44 sm:h-48 bg-gradient-to-br from-primary-100 to-purple-100 dark:from-gray-800 dark:to-gray-900',
+      imageClass: 'w-full h-full object-cover object-top',
       technologies: ['JavaScript', 'React', 'Redux', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'Email.js'],
       githubUrl: 'https://github.com/Abhisek1233/my_prortfolio',
       liveUrl: 'https://my-prortfolio-i5qc.vercel.app/',
@@ -42,6 +48,8 @@ const Projects = () => {
       title: 'Compiler App',
       description: 'A versatile online code runner and mini IDE supporting multiple programming languages. Write, compile, and execute snippets in a clean web workspace with I/O panels and saved sessions. Built with React and Tailwind, it showcases API integration, async JavaScript, rate-limited execution, and sandboxes. Includes templates, shortcuts, and more.',
       image: Compiler,
+      containerClass: 'h-44 sm:h-48 bg-gradient-to-br from-primary-100 to-purple-100 dark:from-gray-800 dark:to-gray-900',
+      imageClass: 'w-full h-full object-cover object-top',
       technologies: ['JavaScript', 'HTML', 'CSS', 'WebAssembly', 'React', 'Express.js', 'Node.js', 'REST API', 'Web Socket'],
       githubUrl: 'https://github.com/Abhisek1233/frontend',
       liveUrl: 'https://frontend-rouge-two-42.vercel.app/',
@@ -51,6 +59,8 @@ const Projects = () => {
       title: 'Simple Note App',
       description: 'An intelligent, collaborative note-taking app designed for real-time synchronization and productivity. Built with Next.js, Firebase, and Google\'s Gemini AI. Features include AI-generated tags, secure note sharing, rich text editing, and robust offline support. Utilizes Firebase for real-time data synchronization and Google Cloud Functions for serverless operations.',
       image: Note,
+      containerClass: 'h-44 sm:h-48 bg-gradient-to-br from-primary-100 to-purple-100 dark:from-gray-800 dark:to-gray-900',
+      imageClass: 'w-full h-full object-cover object-top',
       technologies: ['TypeScript', 'Next.js', 'Firebase', 'Google Cloud Functions', 'Express.js', 'Node.js'],
       githubUrl: 'https://github.com/Abhisek1233/Simple_Note_App',
       liveUrl: 'https://simple-note-app-beta.vercel.app/',
@@ -60,6 +70,8 @@ const Projects = () => {
       title: 'Learnly (School Management System)',
       description: 'A functional school management system built with JavaScript, Node.js, Express.js, MongoDB, React. Supports basic CRUD operations and features a clean, user-friendly interface. One of my early projects to practice DOM manipulation.',
       image: Logo,
+      containerClass: 'h-44 sm:h-48 bg-gradient-to-br from-primary-100 to-purple-100 dark:from-gray-800 dark:to-gray-900',
+      imageClass: 'w-full h-full object-cover object-top',
       technologies: ['JavaScript', 'HTML', 'CSS', 'Node.js', 'Express.js', 'MongoDB', 'React', 'JWT', 'Dynamic PDF'],
       githubUrl: 'https://github.com/Abhisek1233/School_Management_System_Frontend',
       liveUrl: 'https://school-management-system-frontend-zeta.vercel.app/',
@@ -69,6 +81,8 @@ const Projects = () => {
       title: 'Weather App',
       description: 'A simple weather application that fetches data from OpenWeatherMap API. Users can search for weather information by city name. Built to practice API integration and async JavaScript. Features include current weather conditions, temperature, humidity, and wind speed. Responsive design with a clean, modern interface.',
       image: Weather,
+      containerClass: 'h-44 sm:h-48 bg-gradient-to-br from-primary-100 to-purple-100 dark:from-gray-800 dark:to-gray-900',
+      imageClass: 'w-full h-full object-cover object-top',
       technologies: ['JavaScript', 'React', 'HTML', 'CSS', 'Weather API', 'Express.js', 'Node.js'],
       githubUrl: 'https://github.com/Abhisek1233/weather-app',
       liveUrl: 'https://weather-app-khaki-sigma-72.vercel.app/',
@@ -158,11 +172,11 @@ const Projects = () => {
               }}
               transition={{ duration: 0.3, ease: "easeOut" }}
             >
-              <div className="relative overflow-hidden w-full h-52 sm:h-56 bg-slate-100 dark:bg-gray-900/90 flex items-center justify-center p-3 border-b border-gray-200 dark:border-gray-700">
+              <div className={`relative overflow-hidden w-full border-b border-gray-200 dark:border-gray-700 ${project.containerClass || 'h-44 sm:h-48 bg-gradient-to-br from-primary-100 to-purple-100 dark:from-gray-800 dark:to-gray-900'}`}>
                 <img 
                   src={project.image} 
                   alt={project.title} 
-                  className="max-w-full max-h-full object-contain rounded-lg shadow-md group-hover:scale-105 transition-transform duration-300" 
+                  className={`group-hover:scale-105 transition-transform duration-300 ${project.imageClass || 'w-full h-full object-cover object-top'}`} 
                 />
               </div>
               
