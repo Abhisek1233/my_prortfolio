@@ -158,11 +158,11 @@ const Projects = () => {
               }}
               transition={{ duration: 0.3, ease: "easeOut" }}
             >
-              <div className="relative overflow-hidden h-48 sm:h-52 bg-gradient-to-br from-primary-100 to-purple-100">
+              <div className="relative overflow-hidden h-48 sm:h-56 bg-slate-100 dark:bg-gray-900/80 flex items-center justify-center p-2">
                 <img 
                   src={project.image} 
                   alt={project.title} 
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" 
+                  className="w-full h-full object-contain rounded group-hover:scale-105 transition-transform duration-300" 
                 />
               </div>
               
