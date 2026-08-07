@@ -7,7 +7,7 @@ import LogoPP from '../asstes/LPP.webp';
 import Compiler from '../asstes/LPP.png';
 import Weather from '../asstes/weather.png';
 import Note from '../asstes/noteApp.png';
-import Note from '../asstes/NEETCBT.png';
+import NEETCBT from '../asstes/NEETCBT.png';
 const Projects = () => {
   const projects = [
         {
