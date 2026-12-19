@@ -1,186 +1,194 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, MapPin, Briefcase } from 'lucide-react';
+import { Calendar, MapPin, Briefcase, CheckCircle2 } from 'lucide-react';
 import ScheduleModal from './ScheduleModal';
+import {
+  sectionReveal,
+  staggerGrid,
+  staggerCard,
+  DEFAULT_VIEWPORT,
+} from '../utils/animations';
+
+const EXPERIENCES = [
+  {
+    id: 'naval',
+    title: 'MERN Stack Developer',
+    company: 'Naval Solutions Pvt. Ltd.',
+    location: 'Bhubaneswar, India',
+    period: 'Nov 2026 – Present',
+    current: true,
+    description:
+      'Contributing to the planning and full-stack development of a hospital management product spanning multi-department clinical and operational workflows.',
+    achievements: [
+      'Contributing to the planning and development of a hospital management product covering modules and workflows across hospital operations.',
+      'Preparing product documentation and translating operational requirements into clear technical workflows to guide implementation.',
+    ],
+    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'RBAC'],
+  },
+  {
+    id: 'utkal',
+    title: 'Software Trainee – Full Stack Development',
+    company: 'Utkal Tech Solution',
+    location: 'Bhubaneswar, India',
+    period: 'May 2025 – Nov 2025',
+    current: false,
+    description:
+      'Built production web application features and backend services with the MERN stack, collaborating in team Git workflows.',
+    achievements: [
+      'Developed web application features and REST APIs using React.js, Node.js, Express.js, and MongoDB.',
+      'Performed CRUD operations, debugged issues across frontend and backend modules, and used Git/GitHub for version control.',
+    ],
+    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'Git / GitHub'],
+  },
+  {
+    id: 'silan',
+    title: 'Full Stack Web Developer Intern',
+    company: 'Silan Software Pvt. Ltd.',
+    location: 'India',
+    period: 'Feb 2025 – Apr 2025',
+    current: false,
+    description:
+      'Contributed to a web learning platform and company website with focus on Node.js backend services and API integration.',
+    achievements: [
+      'Worked on a learning platform and company website in an engineering team.',
+      'Assisted with backend development and REST API integration using Node.js.',
+    ],
+    technologies: ['Node.js', 'JavaScript', 'HTML5', 'CSS3', 'API Integration'],
+  },
+];
 
 const Experience = () => {
   const [isScheduleModalOpen, setIsScheduleModalOpen] = useState(false);
 
-  const experiences = [
-    {
-      id: 1,
-      title: 'MERN Stack Development Trainee',
-      company: 'Local Tech Startup',
-      location: 'Remote',
-      period: 'April 2025 - Present',
-      description: 'Started a professional role as a MERN stack Trainee, working on full-stack development and learning from senior team members. Contributing to company projects while continuing to expand my technical skills in MongoDB, Express.js, React.js, and Node.js.',
-      achievements: [
-        'Working on full-stack development of a Clinic and Hospital Management System using the MERN stack.',
-        'Building responsive UI with React.js and integrating REST APIs for smooth data flow.',
-        'Collaborating with the team to enhance features and improve system performance.',
-        'Collaborated with team on code reviews and learned Git workflows'
-      ],
-      technologies: ['JavaScript', 'React.js', 'Node.js', 'Express.js', 'MongoDB', 'Git']
-    },
-    {
-      id: 2,
-      title: 'Web Development Intern',
-      company: 'Digital Solutions Agency',
-      location: 'Office',
-      period: 'January 2025 - April 2025',
-      description: 'Completed a 3-month internship where I gained hands-on experience in web development. Worked on real client projects under supervision and learned industry best practices.',
-      achievements: [
-        'Contributed to the development of a Learning Management System using the MERN stack.',
-        'Learned to work with APIs and handle async JavaScript',
-        'Created and integrated RESTful APIs for secure and efficient data handling.',
-        'Improved user experience through frontend enhancements and clean React.js component design.'
-      ],
-      technologies: ['HTML', 'CSS', 'JavaScript', 'Bootstrap','React.js', 'Node.js','Express.js', 'MongoDB','Git']
-    },
-    {
-      id: 4,
-      title: 'Self-Taught Learning',
-      company: 'Personal Development',
-      location: 'Home',
-      period: '2023 - 2024',
-      description: 'Dedicated self-learning through online courses, tutorials, and coding challenges. Built multiple projects to practice and solidify my understanding of web development fundamentals.',
-      achievements: [
-        'Completed 200+ hours of coding tutorials and courses',
-        'Built 10+ practice projects including calculators, to-do apps, and games',
-        'Learned fundamental programming concepts and problem-solving skills',
-        'Established daily coding routine and consistent learning habits'
-      ],
-      technologies: ['HTML', 'CSS', 'JavaScript', 'React.js', 'Node.js','Express.js', 'MongoDB']
-    }
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, x: -20 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: {
-        duration: 0.5,
-      },
-    },
-  };
-
   return (
-    <section id="experience" className="section-padding bg-gray-50 dark:bg-gray-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
-            Professional Experience
-          </h2>
-          <p className="mt-3 max-w-2xl mx-auto text-xl text-gray-600 dark:text-gray-300">
-            My journey as a beginning developer, from self-learning to professional experience
-          </p>
-        </div>
-
+    <section id="experience" className="section-padding relative">
+      <div className="max-w-7xl mx-auto">
         <motion.div
-          variants={containerVariants}
+          variants={sectionReveal}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          className="relative"
+          viewport={DEFAULT_VIEWPORT}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
         >
-          {/* Timeline line */}
-          <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-primary-200 dark:bg-primary-700 hidden md:block"></div>
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-emerald-400 mb-2">
+              Career Timeline
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-3">
+              Professional Experience
+            </h2>
+            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
+              Progression from full-stack internship and trainee engineering into hospital
+              management product development.
+            </p>
+          </div>
 
-          {experiences.map((exp, index) => (
-            <motion.div
+          <button
+            type="button"
+            onClick={() => setIsScheduleModalOpen(true)}
+            className="liquid-btn-primary px-6 py-3 text-sm sm:text-base self-start md:self-auto"
+          >
+            <Calendar size={18} />
+            <span>Schedule a Call</span>
+          </button>
+        </motion.div>
+
+        <motion.div
+          variants={staggerGrid}
+          initial="hidden"
+          whileInView="visible"
+          viewport={DEFAULT_VIEWPORT}
+          className="relative pl-0 md:pl-10 space-y-6"
+        >
+          {/* Left vertical rail on md+ */}
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute left-3.5 top-4 bottom-4 w-0.5 bg-gradient-to-b from-emerald-400 via-sky-400 to-sky-200 dark:from-emerald-400 dark:via-sky-500 dark:to-sky-900 rounded-full"
+          />
+
+          {EXPERIENCES.map((exp) => (
+            <motion.article
               key={exp.id}
-              variants={itemVariants}
-              className={`relative mb-12 ${index % 2 === 0 ? 'md:pr-8' : 'md:pl-8'}`}
+              variants={staggerCard}
+              className="relative"
             >
-              {/* Timeline dot */}
-              <div className="absolute left-6 w-4 h-4 bg-primary-600 rounded-full border-4 border-white dark:border-gray-800 shadow-md hidden md:block"></div>
+              {/* Timeline node */}
+              <div
+                aria-hidden="true"
+                className={`hidden md:flex absolute -left-[33px] top-8 w-4 h-4 rounded-full border-2 border-white dark:border-ocean-950 shadow-sm items-center justify-center ${
+                  exp.current ? 'bg-emerald-500 ring-4 ring-emerald-400/25' : 'bg-sky-500'
+                }`}
+              />
 
-              <div className={`card p-6 ${index % 2 === 0 ? 'md:mr-12' : 'md:ml-12'}`}>
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+              <div className="liquid-glass-card p-6 sm:p-7">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
                   <div>
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1">
-                      {exp.title}
-                    </h3>
-                    <div className="flex items-center gap-2 text-primary-600 font-medium mb-2">
+                    <div className="flex flex-wrap items-center gap-2.5 mb-1">
+                      <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                        {exp.title}
+                      </h3>
+                      {exp.current && (
+                        <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100/90 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 border border-emerald-300/60 dark:border-emerald-400/30">
+                          Current
+                        </span>
+                      )}
+                    </div>
+                    <p className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-sky-700 dark:text-sky-300">
                       <Briefcase size={16} />
-                      {exp.company}
-                    </div>
+                      <span>{exp.company}</span>
+                    </p>
                   </div>
-                  <div className="flex flex-col md:items-end text-sm text-gray-600 dark:text-gray-400">
-                    <div className="flex items-center gap-1 mb-1">
-                      <Calendar size={14} />
+
+                  <div className="flex flex-col sm:items-end gap-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                    <span className="inline-flex items-center gap-1.5 font-medium">
+                      <Calendar size={14} className="text-sky-600 dark:text-sky-400" />
                       {exp.period}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <MapPin size={14} />
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+                      <MapPin size={14} className="text-emerald-600 dark:text-emerald-400" />
                       {exp.location}
-                    </div>
+                    </span>
                   </div>
                 </div>
 
-                <p className="text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                   {exp.description}
                 </p>
 
-                <div className="mb-4">
-                  <h4 className="font-medium text-gray-900 dark:text-white mb-2">Key Achievements:</h4>
-                  <ul className="space-y-1">
-                    {exp.achievements.map((achievement, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
-                        <span className="w-1.5 h-1.5 bg-primary-600 rounded-full mt-2 flex-shrink-0"></span>
-                        {achievement}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <ul className="space-y-2 mb-5">
+                  {exp.achievements.map((achievement) => (
+                    <li
+                      key={achievement}
+                      className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-200"
+                    >
+                      <CheckCircle2
+                        size={16}
+                        className="text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0"
+                      />
+                      <span>{achievement}</span>
+                    </li>
+                  ))}
+                </ul>
 
-                <div>
-                  <h4 className="font-medium text-gray-900 dark:text-white mb-2">Technologies Used:</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {exp.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-3 py-1 bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200 rounded-full text-xs font-medium"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-sky-200/50 dark:border-sky-400/15">
+                  {exp.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-3 py-1 rounded-xl text-xs font-medium bg-white/75 dark:bg-ocean-900/65 text-slate-800 dark:text-sky-100 border border-sky-200/60 dark:border-sky-400/20"
+                    >
+                      {tech}
+                    </span>
+                  ))}
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </motion.div>
-
-        <div className="text-center mt-12">
-          <p className="text-gray-600 dark:text-gray-300 mb-6">
-            Looking for more details about my experience?
-          </p>
-          <button 
-            onClick={() => setIsScheduleModalOpen(true)}
-            className="btn-primary px-8 py-3 inline-flex items-center gap-2"
-          >
-            <Calendar size={20} />
-            Schedule a Call
-          </button>
-        </div>
       </div>
-      
-      {/* Schedule Modal */}
-      <ScheduleModal 
-        isOpen={isScheduleModalOpen} 
-        onClose={() => setIsScheduleModalOpen(false)} 
+
+      <ScheduleModal
+        isOpen={isScheduleModalOpen}
+        onClose={() => setIsScheduleModalOpen(false)}
       />
     </section>
   );

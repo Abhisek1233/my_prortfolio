@@ -1,243 +1,372 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Github, ExternalLink } from 'lucide-react';
-import Logo from '../asstes/image2.png';
+import {
+  Github,
+  ExternalLink,
+  Sparkles,
+  Shield,
+  Stethoscope,
+  Activity,
+  Truck,
+} from 'lucide-react';
+import OmmHospital from '../asstes/omm-hospital.png';
+import FocusBoard from '../asstes/focusboard.png';
 import CMS from '../asstes/Doctor_banner_login.png';
-import LogoPP from '../asstes/LPP.webp';
 import Compiler from '../asstes/LPP.png';
-import Weather from '../asstes/weather.png';
 import Note from '../asstes/noteApp.png';
+import Logo from '../asstes/image2.png';
+import Weather from '../asstes/weather.png';
+import {
+  sectionReveal,
+  EDITORIAL_EASE,
+  DEFAULT_VIEWPORT,
+} from '../utils/animations';
+
+const CATEGORIES = ['All', 'Flagship', 'AI & Real-Time', 'Full Stack', 'Frontend'];
+
+const PROJECTS = [
+  {
+    id: 'naval-omm-hms',
+    title: 'Naval HMS & Omm Hospital Platform',
+    category: ['Flagship', 'Full Stack', 'AI & Real-Time'],
+    featured: true,
+    activeNow: true,
+    description:
+      'Multi-tenant Enterprise Hospital Management Platform (NestJS, TypeScript, Prisma, PostgreSQL, Redis, BullMQ, Docker, i18next) paired with the Omm Hospital Liquid Glass frontend featuring a 30-partner cashless insurance desk, 4-step booking wizard, and 22-screen Figma clinical prototype.',
+    image: OmmHospital,
+    imageAlt: 'Omm Hospital and Naval Enterprise HMS platform preview',
+    technologies: ['NestJS', 'TypeScript', 'PostgreSQL', 'Prisma ORM', 'Redis', 'React 18', 'Docker'],
+    githubUrl: 'https://github.com/Abhisek1233?tab=repositories',
+    liveUrl: 'https://www.figma.com/design/hqDdJvBea8q2RyHCqTieLQ',
+    liveLabel: 'Figma Prototype',
+  },
+  {
+    id: 'mediez',
+    title: 'MediEz – Clinic Management System',
+    category: ['Flagship', 'Full Stack', 'AI & Real-Time'],
+    featured: true,
+    description:
+      'Multi-role clinic management platform for admins, doctors, receptionists, and lab technicians with RBAC. Built REST APIs and schemas for appointments, patient records, prescriptions, and lab reports with JWT auth, Bcrypt hashing, and Socket.IO updates.',
+    image: CMS,
+    imageAlt: 'MediEz Clinic Management System preview',
+    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Socket.IO', 'JWT'],
+    githubUrl: 'https://github.com/Abhisek1233/MediEz_Clinic_Management_System',
+    liveUrl: 'https://cms-frontend-blue.vercel.app/',
+  },
+  {
+    id: 'neet-cbt',
+    title: 'NEET CBT Platform – AI-Powered Exams',
+    category: ['Flagship', 'AI & Real-Time', 'Full Stack'],
+    featured: true,
+    description:
+      'Full-stack exam platform featuring timed CBT tests, auto-submission, scoring, and real-time workflows. Integrated Google Gemini API for NCERT-grounded topic questions and AI-assisted proctoring with WebRTC camera/mic telemetry, tab-switch detection, and live teacher monitoring.',
+    blueprint: {
+      icon: Sparkles,
+      badge: 'Gemini AI + WebRTC Proctoring',
+      highlights: ['NCERT-Grounded Generation', 'Live Telemetry & Tab Detection', 'Redis + PostgreSQL Engine'],
+    },
+    technologies: ['React.js', 'Node.js', 'PostgreSQL', 'Redis', 'Gemini API', 'Socket.IO', 'WebRTC'],
+    githubUrl: 'https://github.com/Abhisek1233/neet-cbt-platform',
+    liveUrl: null,
+  },
+  {
+    id: 'flock-urja-ops',
+    title: 'Urja Meter Ops – API Wrapper & Dashboard',
+    category: ['Flagship', 'Full Stack'],
+    featured: true,
+    description:
+      'Production REST API gateway and operational telemetry dashboard around a utility meter portal. Features automated cookie-jar session renewal, HMAC-SHA256 bulk ingestion (403 meters), OpenAPI 3.0 Swagger docs, Leaflet spatial map, and 27 Vitest/Supertest tests.',
+    blueprint: {
+      icon: Activity,
+      badge: 'OpenAPI 3.0 + Spatial Telemetry',
+      highlights: ['HMAC-SHA256 Ingestion', '7-Tier Distribution Tree', '27 Automated Vitest Specs'],
+    },
+    technologies: ['React 18', 'Vite', 'Express.js', 'OpenAPI', 'Leaflet', 'Zod', 'Vitest'],
+    githubUrl: 'https://github.com/Abhisek1233/flock-urja-ops',
+    liveUrl: 'https://flock-urja-ops.vercel.app',
+  },
+  {
+    id: 'urbanpro-portal',
+    title: 'UrbanPro – Logistics & Quotation Portal',
+    category: ['Flagship', 'Full Stack', 'AI & Real-Time'],
+    featured: true,
+    description:
+      'End-to-end packers & movers operations portal with Neon PostgreSQL persistence, Google Gemini AI workflows, automated customer quotation/bilty/receipt PDF generation, Web3Forms email delivery, and Meta WhatsApp Cloud API enquiry notifications.',
+    blueprint: {
+      icon: Truck,
+      badge: 'Neon PostgreSQL + WhatsApp Cloud',
+      highlights: ['AI-Assisted Workflows', 'Automated Bilty & PDFs', 'Meta WhatsApp + Web3Forms'],
+    },
+    technologies: ['React', 'TypeScript', 'Vite', 'Express.js', 'Neon PostgreSQL', 'Gemini AI', 'jsPDF'],
+    githubUrl: 'https://github.com/rakeshbrahma700/UrbanPro',
+    liveUrl: null,
+  },
+  {
+    id: 'military-asset',
+    title: 'Military Asset Management Command System',
+    category: ['Flagship', 'Full Stack'],
+    featured: true,
+    description:
+      'Command-grade inventory management application supporting purchases, transfers, assignments, expenditures, and closing stock workflows. Implemented PostgreSQL-based calculations, CRUD operations, JWT authentication, role-based access control, and strict data scoping.',
+    blueprint: {
+      icon: Shield,
+      badge: 'RBAC + PostgreSQL Ledger',
+      highlights: ['Closing Stock SQL Ledger', 'Base-Scoped Access Control', 'Transfer & Audit Trails'],
+    },
+    technologies: ['React.js', 'Node.js', 'Express.js', 'PostgreSQL', 'JWT', 'RBAC'],
+    githubUrl: 'https://github.com/Abhisek1233?tab=repositories',
+    liveUrl: null,
+  },
+  {
+    id: 'focusboard',
+    title: 'FocusBoard – Productivity Task Dashboard',
+    category: ['Frontend'],
+    featured: false,
+    description:
+      'Modular React + TypeScript + Vite productivity dashboard featuring live KPI recalculation, interactive Focus Notes carousel, coordinated search/status/priority filtering, accessible delete dialogs, and resilient localStorage persistence.',
+    image: FocusBoard,
+    imageAlt: 'FocusBoard productivity dashboard preview',
+    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
+    githubUrl: 'https://github.com/Abhisek1233?tab=repositories',
+    liveUrl: null,
+  },
+  {
+    id: 'compiler',
+    title: 'Online Compiler & Mini IDE',
+    category: ['Full Stack', 'AI & Real-Time'],
+    featured: false,
+    description:
+      'Interactive browser code runner and mini workspace supporting multi-language execution, structured I/O panels, saved sessions, keyboard shortcuts, and rate-limited sandboxed execution over REST and WebSockets.',
+    image: Compiler,
+    imageAlt: 'Online Compiler App preview',
+    technologies: ['React.js', 'Node.js', 'Express.js', 'WebSockets', 'WebAssembly'],
+    githubUrl: 'https://github.com/Abhisek1233/frontend',
+    liveUrl: 'https://frontend-rouge-two-42.vercel.app/',
+  },
+  {
+    id: 'note-app',
+    title: 'Simple Note App (AI Collaborative Notes)',
+    category: ['AI & Real-Time', 'Full Stack'],
+    featured: false,
+    description:
+      'Real-time collaborative note-taking app powered by Next.js, Firebase, and Google Gemini AI. Includes AI-generated tags, rich text editing, secure sharing, offline persistence, and serverless cloud functions.',
+    image: Note,
+    imageAlt: 'Simple Note App preview',
+    technologies: ['TypeScript', 'Next.js', 'Firebase', 'Gemini AI', 'Node.js'],
+    githubUrl: 'https://github.com/Abhisek1233/Simple_Note_App',
+    liveUrl: 'https://simple-note-app-beta.vercel.app/',
+  },
+  {
+    id: 'learnly',
+    title: 'Learnly – School Management System',
+    category: ['Full Stack'],
+    featured: false,
+    description:
+      'Role-based school administration platform supporting Admin, Teacher, Parent, and Student portals with JWT authentication, attendance and marks management, and dynamic PDF reporting.',
+    image: Logo,
+    imageAlt: 'Learnly School Management System preview',
+    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Dynamic PDF'],
+    githubUrl: 'https://github.com/Abhisek1233/School_Management_System_Frontend',
+    liveUrl: 'https://school-management-system-frontend-zeta.vercel.app/',
+  },
+  {
+    id: 'weather',
+    title: 'Weather Forecast Explorer',
+    category: ['Frontend'],
+    featured: false,
+    description:
+      'Responsive weather dashboard fetching live forecasts via the OpenWeatherMap API with city lookup, temperature, humidity, wind metrics, and clean atmospheric states.',
+    image: Weather,
+    imageAlt: 'Weather App preview',
+    technologies: ['React.js', 'JavaScript', 'CSS3', 'Weather API'],
+    githubUrl: 'https://github.com/Abhisek1233/weather-app',
+    liveUrl: 'https://weather-app-khaki-sigma-72.vercel.app/',
+  },
+];
+
 const Projects = () => {
-  const projects = [
-    {
-      id: 1,
-      title: ' MediEz– Clinic Management System',
-      description: 'A comprehensive clinic management system designed to streamline patient management, appointment scheduling, and medical record keeping. Built with React, Node.js, Express.js, and MongoDB. Features include user authentication, appointment booking, and patient record management.',
-      image: <img src={CMS} alt="Clinic Management System" style={{ width: '45%', height: '10%!important' }} />,
-      technologies: ['JavaScript', 'React', 'Node.js', 'Express.js', 'MongoDB', 'Rest API', 'Tailwind CSS', 'Web Socket', 'JWT', 'Dynamic PDF'],
-      githubUrl: 'https://github.com/yourusername/todo-app',
-      liveUrl: 'https://cms-frontend-blue.vercel.app/',
-    },
-    {
-      id: 2,
-      title: 'Personal Portfolio',
-      description: 'An immersive, interactive portfolio website showcasing cutting-edge web development skills and innovative projects. Built with React, Tailwind CSS, and Framer Motion for stunning animations. Features dark mode toggle, responsive design, smooth scrolling, and dynamic project filtering. Optimized for performance with lazy loading and modern web standards. Includes a contact form powered by Email.js for seamless communication.',
-      image: <img src={LogoPP} alt="Personal Portfolio" />,
-      technologies: ['JavaScript', 'React', 'Redux', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'Email.js'],
-      githubUrl: 'https://github.com/Abhisek1233/my_prortfolio',
-      liveUrl: 'https://my-prortfolio-i5qc.vercel.app/',
-    },
-    {
-      id: 3,
-      title: 'Compiler App',
-      description: 'A versatile online code runner and mini IDE supporting multiple programming languages. Write, compile, and execute snippets in a clean web workspace with I/O panels and saved sessions. Built with React and Tailwind, it showcases API integration, async JavaScript, rate-limited execution, and sandboxes. Includes templates, shortcuts, and more.',
-      image: <img src={Compiler} alt="Compiler App" style={{ width: '100%', height: '10%' }} />,
-      technologies: ['JavaScript', 'HTML', 'CSS', 'WebAssembly', 'React', 'Express.js', 'Node.js', 'Rest API', 'Web Socket'],
-      githubUrl: 'https://github.com/Abhisek1233/frontend',
-      liveUrl: 'https://frontend-rouge-two-42.vercel.app/',
-    },
-    
-    {
-      id: 4,
-      title: 'Simple Note App',
-      description: 'An intelligent, collaborative note-taking app designed for real-time synchronization and productivity. Built with Next.js, Firebase, and Google\'s Gemini AI. Features include AI-generated tags, secure note sharing, rich text editing, and robust offline support. Utilizes Firebase for real-time data synchronization and Google Cloud Functions for serverless operations.',
-      image: <img src={Note} alt="Simple Note App" style={{ width: '100%' }} />,
-      technologies: ['TypeScript', 'Next.js', 'Firebase', 'Google Cloud Functions', 'Express.js', 'Node.js'],
-      githubUrl: 'https://github.com/Abhisek1233/Simple_Note_App',
-      liveUrl: 'https://simple-note-app-beta.vercel.app/',
-    },
-    
-    {
-      id: 5,
-      title: 'Learnly (School Management System)',
-      description: 'A functional school management system built with JavaScript, Node.js, Express.js, MongoDB, React. Supports basic CRUD operations and features a clean, user-friendly interface. One of my early projects to practice DOM manipulation.',
-      image: <img src={Logo} alt="Learnly (School Management System)" style={{ width: '390px' }} />,
-      technologies: ['JavaScript', 'HTML', 'CSS', 'Node.js', 'Express.js', 'MongoDB', 'React', 'JWT', 'Dynamic PDF'],
-      githubUrl: 'https://github.com/Abhisek1233/School_Management_System_Frontend',
-      liveUrl: 'https://school-management-system-frontend-zeta.vercel.app/',
-    },
-    {
-      id: 6,
-      title: 'Weather App',
-      description: 'A simple weather application that fetches data from OpenWeatherMap API. Users can search for weather information by city name. Built to practice API integration and async JavaScript. Features include current weather conditions, temperature, humidity, and wind speed. Responsive design with a clean, modern interface.',
-      image: <img src={Weather} alt="Weather App" style={{ width: '100%', height: '10%' }} />,
-      technologies: ['JavaScript', 'React', 'HTML', 'CSS', 'Weather API', 'Express.js', 'Node.js'],
-      githubUrl: 'https://github.com/Abhisek1233/weather-app',
-      liveUrl: 'https://weather-app-khaki-sigma-72.vercel.app/',
-    },
-  ];
+  const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.3,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30, scale: 0.9 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut"
-      },
-    },
-  };
-
-  const headerVariants = {
-    hidden: { opacity: 0, y: -20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut"
-      },
-    },
-  };
+  const filteredProjects =
+    selectedCategory === 'All'
+      ? PROJECTS
+      : PROJECTS.filter((project) => project.category.includes(selectedCategory));
 
   return (
-    <section id="projects" className="section-padding bg-gray-50/80 dark:bg-gray-800/80 backdrop-blur-sm relative z-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div 
-          className="text-center mb-12"
-          variants={headerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-        >
-          <motion.h2 
-            className="text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl"
-            whileHover={{ scale: 1.05 }}
-            transition={{ duration: 0.2 }}
-          >
-            Featured Projects
-          </motion.h2>
-          <motion.p 
-            className="mt-3 max-w-2xl mx-auto text-xl text-gray-600 dark:text-gray-300"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            A showcase of my recent work and personal projects
-          </motion.p>
-        </motion.div>
-
+    <section id="projects" className="section-padding relative">
+      <div className="max-w-7xl mx-auto">
         <motion.div
-          variants={containerVariants}
+          variants={sectionReveal}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          viewport={DEFAULT_VIEWPORT}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
         >
-          {projects.map((project) => (
-            <motion.div
-              key={project.id}
-              variants={itemVariants}
-              className="card group"
-              whileHover={{ 
-                y: -5, 
-                scale: 1.02,
-                boxShadow: "0 20px 30px rgba(0, 0, 0, 0.1)"
-              }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-            >
-              <div className="relative overflow-hidden">
-                <div className="bg-gradient-to-br from-primary-100 to-purple-100 flex items-center justify-center">
-                  {project.image }
-                </div>
-              </div>
-              
-              <div className="p-6">
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-                  {project.title}
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4 text-sm leading-relaxed">
-                  {project.description}
-                </p>
-                
-                <motion.div 
-                  className="flex flex-wrap gap-2 mb-4"
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  variants={{
-                    hidden: { opacity: 0 },
-                    visible: {
-                      opacity: 1,
-                      transition: {
-                        staggerChildren: 0.1,
-                        delayChildren: 0.2
-                      }
-                    }
-                  }}
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-emerald-400 mb-2">
+              Selected &amp; Active Work
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-3">
+              Featured systems &amp; full-stack builds
+            </h2>
+            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
+              Enterprise hospital platforms, AI-proctored CBT exams, API gateways,
+              logistics portals, and command ledgers built for real workflows.
+            </p>
+          </div>
+
+          {/* Interactive Filter Pills */}
+          <div
+            role="tablist"
+            aria-label="Filter projects by category"
+            className="liquid-glass-pill p-1.5 rounded-2xl inline-flex flex-wrap gap-1 self-start lg:self-auto"
+          >
+            {CATEGORIES.map((category) => {
+              const isSelected = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`relative px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors duration-200 ${
+                    isSelected
+                      ? 'text-white'
+                      : 'text-slate-700 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-200'
+                  }`}
                 >
-                  {project.technologies.map((tech, techIndex) => (
+                  {isSelected && (
                     <motion.span
-                      key={tech}
-                      className="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-full text-xs font-medium hover:bg-primary-100 dark:hover:bg-primary-900 transition-colors duration-200"
-                      variants={{
-                        hidden: { opacity: 0, scale: 0 },
-                        visible: { opacity: 1, scale: 1 }
-                      }}
-                      whileHover={{ scale: 1.1, y: -2 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      {tech}
-                    </motion.span>
-                  ))}
-                </motion.div>
-                
-                <div className="flex items-center gap-4 pt-4 border-t border-gray-100 dark:border-gray-700">
-                  <motion.a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 group flex items-center justify-center gap-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-all duration-300 relative py-2 px-4 border border-gray-200 dark:border-gray-600 rounded-md hover:border-gray-300 dark:hover:border-gray-500"
-                    whileHover={{ y: -2 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <Github size={16} className="group-hover:text-gray-900 dark:group-hover:text-white transition-colors duration-300" />
-                    <span className="text-sm font-medium">View Code</span>
-                  </motion.a>
-                  
-                  <motion.a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 group flex items-center justify-center gap-2 text-primary-600 dark:text-primary-400 hover:text-white dark:hover:text-white font-medium transition-all duration-300 py-2 px-4 border border-primary-600 dark:border-primary-400 rounded-md hover:bg-primary-600 dark:hover:bg-primary-600"
-                    whileHover={{ y: -2 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <span className="text-sm">Live Demo</span>
-                    <ExternalLink size={16} className="transition-colors duration-300" />
-                  </motion.a>
-                </div>
-              </div>
-            </motion.div>
-          ))}
+                      layoutId="projectFilterPill"
+                      transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-sky-600 to-emerald-500 shadow-sm -z-10"
+                    />
+                  )}
+                  {category}
+                </button>
+              );
+            })}
+          </div>
         </motion.div>
 
-        <div className="text-center mt-12">
-          <p className="text-gray-600 dark:text-gray-300 mb-6">
-            Want to see more of my work?
-          </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {filteredProjects.map((project) => {
+            const BlueprintIcon = project.blueprint?.icon || Stethoscope;
+            return (
+              <motion.article
+                key={`${selectedCategory}-${project.id}`}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
+                className="liquid-glass-card flex flex-col overflow-hidden group"
+              >
+                {/* Visual Preview Frame */}
+                <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-sky-50 via-white to-emerald-50 dark:from-ocean-900 dark:via-ocean-850 dark:to-emerald-900/30 border-b border-sky-200/50 dark:border-sky-400/15">
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                    />
+                  ) : (
+                    <div className="w-full h-full p-5 flex flex-col justify-between relative">
+                      <div className="flex items-center justify-between">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/85 dark:bg-ocean-900/80 text-sky-800 dark:text-sky-200 border border-sky-200/70 dark:border-sky-400/25">
+                          <BlueprintIcon size={13} className="text-emerald-600 dark:text-emerald-400" />
+                          {project.blueprint?.badge}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-1 gap-1.5 mt-3">
+                        {project.blueprint?.highlights.map((hl) => (
+                          <div
+                            key={hl}
+                            className="px-3 py-1.5 rounded-xl text-xs font-medium bg-white/75 dark:bg-ocean-900/65 text-slate-700 dark:text-sky-100 border border-sky-200/50 dark:border-sky-400/15 flex items-center gap-2"
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                            <span>{hl}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {project.activeNow ? (
+                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500 text-white shadow-sm">
+                      Active Build
+                    </span>
+                  ) : (
+                    project.featured && (
+                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 dark:bg-ocean-900/85 text-emerald-700 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-400/30 shadow-sm">
+                        Flagship
+                      </span>
+                    )
+                  )}
+                </div>
+
+                {/* Body */}
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2.5 leading-snug">
+                      {project.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                      {project.description}
+                    </p>
+                  </div>
+
+                  <div>
+                    <div className="flex flex-wrap gap-1.5 mb-5">
+                      {project.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-sky-50/90 dark:bg-ocean-900/70 text-sky-800 dark:text-sky-200 border border-sky-200/60 dark:border-sky-400/20"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center gap-3 pt-4 border-t border-sky-200/50 dark:border-sky-400/15">
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 liquid-btn-secondary py-2.5 px-3 text-xs sm:text-sm"
+                      >
+                        <Github size={15} />
+                        <span>{project.liveUrl ? 'Source' : 'GitHub'}</span>
+                      </a>
+
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 liquid-btn-primary py-2.5 px-3 text-xs sm:text-sm"
+                        >
+                          <span>{project.liveLabel || 'Live Demo'}</span>
+                          <ExternalLink size={15} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
+
+        <div className="mt-12 text-center">
           <a
             href="https://github.com/Abhisek1233?tab=repositories"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary px-8 py-3 inline-flex items-center gap-2"
+            className="liquid-btn-secondary px-7 py-3.5 text-sm sm:text-base"
           >
-            <Github size={20} />
-            View All Projects on GitHub
+            <Github size={18} />
+            <span>Explore All Repositories on GitHub</span>
           </a>
         </div>
       </div>

@@ -2,30 +2,72 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="logo.jpeg" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('color-scheme');
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (stored === 'light' || stored === 'dark') {
+            if (meta) meta.content = stored;
+            if (stored === 'dark') document.documentElement.classList.add('dark');
+            else document.documentElement.classList.remove('dark');
+          } else {
+            var legacy = localStorage.getItem('darkMode');
+            if (legacy === 'true') {
+              if (meta) meta.content = 'dark';
+              document.documentElement.classList.add('dark');
+            } else if (legacy === 'false') {
+              if (meta) meta.content = 'light';
+              document.documentElement.classList.remove('dark');
+            } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+              document.documentElement.classList.add('dark');
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" href="%PUBLIC_URL%/logo.jpeg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#3b82f6" />
-    <meta name="description" content="Abhisek - Full Stack Web Developer Portfolio. Showcasing projects in React, Node.js, and modern web technologies." />
-    <meta name="keywords" content="Full Stack Developer, React Developer, Node.js, Web Development, JavaScript, Portfolio" />
-    <meta name="author" content="Abhisek" />
-    
+    <meta name="theme-color" content="#0ea5e9" />
+    <meta
+      name="description"
+      content="Abhisek Behera — Full Stack MERN & PostgreSQL Developer in Bhubaneswar, India. Building hospital operations software, AI-powered exam systems, and role-based web applications."
+    />
+    <meta
+      name="keywords"
+      content="Abhisek Behera, Full Stack Developer, MERN Stack Developer, React.js, Node.js, PostgreSQL, MongoDB, Bhubaneswar, Portfolio"
+    />
+    <meta name="author" content="Abhisek Behera" />
+
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Abhisek - Full Stack Web Developer" />
-    <meta property="og:description" content="Full Stack Developer specializing in React, Node.js, and modern web technologies." />
+    <meta property="og:title" content="Abhisek Behera — Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="MERN Stack & PostgreSQL Developer building clinical, educational, and command-grade web applications."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://your-portfolio-url.com" />
-    <meta property="og:image" content="%PUBLIC_URL%/og-image.jpg" />
-    
+    <meta property="og:image" content="%PUBLIC_URL%/logo.jpeg" />
+
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Abhisek - Full Stack Web Developer" />
-    <meta name="twitter:description" content="Full Stack Developer specializing in React, Node.js, and modern web technologies." />
-    <meta name="twitter:image" content="%PUBLIC_URL%/og-image.jpg" />
-    
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <meta name="twitter:title" content="Abhisek Behera — Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="MERN Stack & PostgreSQL Developer building clinical, educational, and command-grade web applications."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo.jpeg" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    
-    <title>Abhisek - Full Stack Web Developer Portfolio</title>
+
+    <title>Abhisek Behera — Full Stack Developer</title>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

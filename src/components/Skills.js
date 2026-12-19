@@ -1,160 +1,222 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Code, 
-  Database, 
-  Server, 
-  Globe, 
-  Smartphone, 
-  GitBranch, 
-  Terminal, 
-  FileCode, 
-  Settings,
-  Users,
-  Search,
-  Bug,
-  BookOpen
-} from 'lucide-react';
-import { FaReact, FaBootstrap } from 'react-icons/fa';
-import { SiTailwindcss, SiJavascript, SiNodedotjs, SiExpress } from 'react-icons/si';
+import javascriptLogo from '../assets/tech/javascript.svg';
+import typescriptLogo from '../assets/tech/typescript.svg';
+import pythonLogo from '../assets/tech/python.svg';
+import sqlLogo from '../assets/tech/sql.svg';
+import reactLogo from '../assets/tech/react.svg';
+import nextjsLogo from '../assets/tech/nextjs.svg';
+import viteLogo from '../assets/tech/vite.svg';
+import tailwindLogo from '../assets/tech/tailwindcss.svg';
+import muiLogo from '../assets/tech/mui.svg';
+import html5Logo from '../assets/tech/html5.svg';
+import css3Logo from '../assets/tech/css3.svg';
+import reactQueryLogo from '../assets/tech/reactquery.svg';
+import figmaLogo from '../assets/tech/figma.svg';
+import leafletLogo from '../assets/tech/leaflet.svg';
+import nodejsLogo from '../assets/tech/nodejs.svg';
+import expressLogo from '../assets/tech/express.svg';
+import nestjsLogo from '../assets/tech/nestjs.svg';
+import socketioLogo from '../assets/tech/socketio.svg';
+import swaggerLogo from '../assets/tech/swagger.svg';
+import zodLogo from '../assets/tech/zod.svg';
+import postgresqlLogo from '../assets/tech/postgresql.svg';
+import mongodbLogo from '../assets/tech/mongodb.svg';
+import prismaLogo from '../assets/tech/prisma.svg';
+import redisLogo from '../assets/tech/redis.svg';
+import jwtLogo from '../assets/tech/jwt.svg';
+import lockLogo from '../assets/tech/lock.svg';
+import geminiLogo from '../assets/tech/gemini.svg';
+import webrtcLogo from '../assets/tech/webrtc.svg';
+import whatsappLogo from '../assets/tech/whatsapp.svg';
+import mailLogo from '../assets/tech/mail.svg';
+import gitLogo from '../assets/tech/git.svg';
+import githubLogo from '../assets/tech/github.svg';
+import dockerLogo from '../assets/tech/docker.svg';
+import vitestLogo from '../assets/tech/vitest.svg';
+import postmanLogo from '../assets/tech/postman.svg';
+import vscodeLogo from '../assets/tech/vscode.svg';
+import vercelLogo from '../assets/tech/vercel.svg';
+import renderLogo from '../assets/tech/render.svg';
+import {
+  sectionReveal,
+  staggerGrid,
+  staggerCard,
+  DEFAULT_VIEWPORT,
+} from '../utils/animations';
+
+const SKILL_GROUPS = [
+  {
+    title: 'Languages',
+    headerLogo: typescriptLogo,
+    headerAlt: 'TypeScript and JavaScript languages',
+    tone: 'sky',
+    items: [
+      { name: 'JavaScript (ES6+)', logo: javascriptLogo },
+      { name: 'TypeScript', logo: typescriptLogo },
+      { name: 'Python', logo: pythonLogo },
+      { name: 'SQL', logo: sqlLogo },
+    ],
+  },
+  {
+    title: 'Frontend & UI',
+    headerLogo: reactLogo,
+    headerAlt: 'React frontend technologies',
+    tone: 'emerald',
+    items: [
+      { name: 'React.js', logo: reactLogo },
+      { name: 'Next.js', logo: nextjsLogo },
+      { name: 'Vite', logo: viteLogo },
+      { name: 'Tailwind CSS', logo: tailwindLogo },
+      { name: 'MUI', logo: muiLogo },
+      { name: 'HTML5', logo: html5Logo },
+      { name: 'CSS3', logo: css3Logo },
+      { name: 'TanStack Query', logo: reactQueryLogo },
+      { name: 'Leaflet', logo: leafletLogo },
+      { name: 'Figma', logo: figmaLogo },
+    ],
+  },
+  {
+    title: 'Backend & APIs',
+    headerLogo: nodejsLogo,
+    headerAlt: 'Node.js and NestJS backend stack',
+    tone: 'sky',
+    items: [
+      { name: 'Node.js', logo: nodejsLogo },
+      { name: 'Express.js', logo: expressLogo },
+      { name: 'NestJS', logo: nestjsLogo },
+      { name: 'REST & OpenAPI', logo: swaggerLogo },
+      { name: 'Socket.IO / WS', logo: socketioLogo },
+      { name: 'Zod Validation', logo: zodLogo },
+    ],
+  },
+  {
+    title: 'Databases & Caching',
+    headerLogo: postgresqlLogo,
+    headerAlt: 'PostgreSQL, MongoDB, and Prisma databases',
+    tone: 'emerald',
+    items: [
+      { name: 'PostgreSQL', logo: postgresqlLogo },
+      { name: 'MongoDB', logo: mongodbLogo },
+      { name: 'Prisma ORM', logo: prismaLogo },
+      { name: 'Redis / BullMQ', logo: redisLogo },
+      { name: 'Database Design', logo: sqlLogo },
+    ],
+  },
+  {
+    title: 'Security, AI & APIs',
+    headerLogo: geminiLogo,
+    headerAlt: 'Security and AI integrations',
+    tone: 'sky',
+    items: [
+      { name: 'JWT Auth', logo: jwtLogo },
+      { name: 'RBAC & Bcrypt', logo: lockLogo },
+      { name: 'Google Gemini API', logo: geminiLogo },
+      { name: 'WebRTC', logo: webrtcLogo },
+      { name: 'WhatsApp Cloud API', logo: whatsappLogo },
+      { name: 'Web3Forms / Mail', logo: mailLogo },
+    ],
+  },
+  {
+    title: 'Tools, Testing & Cloud',
+    headerLogo: dockerLogo,
+    headerAlt: 'Docker, Git, testing, and cloud tools',
+    tone: 'emerald',
+    items: [
+      { name: 'Git', logo: gitLogo },
+      { name: 'GitHub', logo: githubLogo },
+      { name: 'Docker', logo: dockerLogo },
+      { name: 'Vitest / Supertest', logo: vitestLogo },
+      { name: 'Postman', logo: postmanLogo },
+      { name: 'VS Code', logo: vscodeLogo },
+      { name: 'Vercel', logo: vercelLogo },
+      { name: 'Render', logo: renderLogo },
+    ],
+  },
+];
 
 const Skills = () => {
-  const skillCategories = [
-    {
-      title: 'Frontend Technologies',
-      skills: [
-        { name: 'HTML/CSS', icon: Code },
-        { name: 'JavaScript', icon: SiJavascript, color: '#2563eb', boaderRadius: '0.15rem' },
-        { name: 'React', icon: FaReact },
-        { name: 'Bootstrap', icon: FaBootstrap },
-        { name: 'Tailwind CSS', icon: SiTailwindcss },
-        { name: 'Responsive Design', icon: Smartphone },
-      ],
-    },
-    {
-      title: 'Backend Technologies',
-      skills: [
-        { name: 'Node.js', icon: SiNodedotjs },
-        { name: 'Express.js', icon: SiExpress },
-        { name: 'REST APIs', icon: Globe },
-        { name: 'Authentication', icon: Settings },
-        { name: 'Server Deployment', icon: Server },
-      ],
-    },
-    {
-      title: 'Database & Tools',
-      skills: [
-        { name: 'MongoDB', icon: Database },
-        { name: 'MySQL', icon: Database },
-        { name: 'Git/GitHub', icon: GitBranch },
-        { name: 'VS Code', icon: FileCode },
-        { name: 'Chrome DevTools', icon: Search },
-        { name: 'Linux', icon: Terminal },
-      ],
-    },
-    {
-      title: 'Other Skills',
-      skills: [
-        { name: 'Problem Solving', icon: Search },
-        { name: 'Documentation', icon: BookOpen },
-        { name: 'Code Review', icon: FileCode },
-        { name: 'Team Collaboration', icon: Users },
-        { name: 'Debugging', icon: Bug },
-        { name: 'Testing', icon: Settings },
-      ],
-    },
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-      },
-    },
-  };
-
   return (
-    <section id="skills" className="section-padding bg-gray-50 dark:bg-gray-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
-            Technical Skills
-          </h2>
-          <p className="mt-3 max-w-2xl mx-auto text-xl text-gray-600 dark:text-gray-300">
-            Technologies and tools I work with to build modern web applications
-          </p>
-        </div>
-
+    <section id="skills" className="section-padding relative">
+      <div className="max-w-7xl mx-auto">
         <motion.div
-          variants={containerVariants}
+          variants={sectionReveal}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-8"
+          viewport={DEFAULT_VIEWPORT}
+          className="max-w-3xl mb-12"
         >
-          {skillCategories.map((category) => (
-            <motion.div
-              key={category.title}
-              variants={itemVariants}
-              className="card p-6"
-            >
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">
-                {category.title}
-              </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                {category.skills.map((skill, index) => {
-                  const IconComponent = skill.icon;
-                  return (
-                    <motion.div
-                      key={skill.name}
-                      initial={{ opacity: 0, scale: 0.8, y: 20 }}
-                      whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                      transition={{ duration: 0.4, delay: index * 0.1 }}
-                      whileHover={{ scale: 1.05, y: -2 }}
-                      className="flex flex-col items-center p-4 rounded-xl bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 hover:shadow-lg hover:border-primary-300 dark:hover:border-primary-500 transition-all duration-300 cursor-pointer group"
-                    >
-                      <div className="w-12 h-12 rounded-lg bg-primary-100 dark:bg-primary-900 flex items-center justify-center mb-3 group-hover:bg-primary-200 dark:group-hover:bg-primary-800 transition-colors duration-200">
-                        <IconComponent className="w-6 h-6 text-primary-600 dark:text-primary-400" style={skill.color && skill.boaderRadius? { color: skill.color, borderRadius: skill.boaderRadius } : {}}/>
-                      </div>
-                      <span className="text-sm font-medium text-gray-900 dark:text-white text-center leading-tight">
-                        {skill.name}
-                      </span>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </motion.div>
-          ))}
+          <p className="text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-emerald-400 mb-2">
+            Technical Stack
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-3">
+            Technologies &amp; engineering capabilities
+          </h2>
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
+            Production tools across TypeScript/React interfaces, Node.js &amp; NestJS
+            APIs, PostgreSQL, MongoDB, Redis caching, AI integrations, and automated testing.
+          </p>
         </motion.div>
 
-        <div className="mt-12 text-center">
-          <p className="text-gray-600 dark:text-gray-300 mb-6">
-            I'm always learning and exploring new technologies. Currently focusing on:
-          </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            {['TypeScript', 'Redux', 'Next.js', 'Testing', 'Docker'].map((tech) => (
-              <span
-                key={tech}
-                className="px-4 py-2 bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200 rounded-full text-sm font-medium"
+        <motion.div
+          variants={staggerGrid}
+          initial="hidden"
+          whileInView="visible"
+          viewport={DEFAULT_VIEWPORT}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {SKILL_GROUPS.map((group) => {
+            const isSky = group.tone === 'sky';
+            return (
+              <motion.div
+                key={group.title}
+                variants={staggerCard}
+                className="liquid-glass-card p-6 flex flex-col justify-between"
               >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
+                <div>
+                  <div className="flex items-center gap-3 mb-5">
+                    <div
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center p-2 border bg-white/90 dark:bg-white/95 shadow-sm ${
+                        isSky
+                          ? 'border-sky-200/80 dark:border-sky-300/40'
+                          : 'border-emerald-200/80 dark:border-emerald-300/40'
+                      }`}
+                    >
+                      <img
+                        src={group.headerLogo}
+                        alt={group.headerAlt}
+                        className="w-6 h-6 object-contain"
+                        loading="lazy"
+                      />
+                    </div>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                      {group.title}
+                    </h3>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((skill) => (
+                      <span
+                        key={skill.name}
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white/80 dark:bg-ocean-900/70 text-slate-800 dark:text-sky-100 border border-sky-200/60 dark:border-sky-400/20 hover:border-emerald-400/65 dark:hover:border-emerald-400/45 transition-colors duration-200"
+                      >
+                        <span className="w-5 h-5 rounded-md bg-white/95 p-0.5 flex items-center justify-center shrink-0 shadow-xs">
+                          <img
+                            src={skill.logo}
+                            alt={`${skill.name} logo`}
+                            className="w-4 h-4 object-contain"
+                            loading="lazy"
+                          />
+                        </span>
+                        <span>{skill.name}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </motion.div>
       </div>
     </section>
   );
