@@ -7,7 +7,7 @@ A modern, responsive portfolio built with React.js, Tailwind CSS, and Framer Mot
 - **Liquid Glass UI**: Translucent layered frosted surfaces with subtle sky-blue and emerald caustic refractions and specular highlights in both Light and Dark modes.
 - **Restrained Compositor Animations**: Smooth scroll progress indicator, GPU-composited reveals (`transform` and `opacity`), and full `prefers-reduced-motion` compliance.
 - **Up-to-Date Career & Academic Profile**: Reflects current MERN Stack Developer role at Naval Solutions Pvt. Ltd., MCA at College of Engineering Bhubaneswar, B.Sc. ITM at Lakshya Institute of Technology, certifications, and flagship projects (MediEz, NEET CBT Platform, Military Asset Management Command System).
-- **Accessible Native `<dialog>` Modal & Validated Contact Form**: Native top-layer `ScheduleModal` with scroll containment and post-interaction form validation with EmailJS + `mailto:` fallback.
+- **Accessible Native `<dialog>` Modal & Validated Contact Form**: Native top-layer `ScheduleModal` with scroll containment and post-interaction form validation powered by Web3Forms + `mailto:` fallback.
 - **Synchronized Resume PDF**: Downloadable `Abhisek_Behera_Resume.pdf` stored in `src/resume.pdf` and `public/resume.pdf`.
 
 ## Tech Stack
@@ -21,8 +21,10 @@ A modern, responsive portfolio built with React.js, Tailwind CSS, and Framer Mot
    ```bash
    npm install
    ```
-2. Optional EmailJS configuration:
-   Copy `.env.example` to `.env` and fill in your `REACT_APP_EMAILJS_*` values.
+2. Configure Web3Forms email delivery:
+   - Go to [web3forms.com](https://web3forms.com) and generate a free Access Key for your email.
+   - Copy `.env.example` to `.env` and set `REACT_APP_WEB3FORMS_ACCESS_KEY`.
+   - For Vercel deployments, add `REACT_APP_WEB3FORMS_ACCESS_KEY` in **Project Settings → Environment Variables**.
 3. Run locally:
    ```bash
    npm start
