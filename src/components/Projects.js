@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import {
   Github,
   ExternalLink,
-  Sparkles,
   Shield,
   Stethoscope,
   Activity,
@@ -11,6 +10,7 @@ import {
 } from 'lucide-react';
 import OmmHospital from '../asstes/omm-hospital.png';
 import FocusBoard from '../asstes/focusboard.png';
+import NEETCBT from '../asstes/NEETCBT.png';
 import CMS from '../asstes/Doctor_banner_login.png';
 import Compiler from '../asstes/LPP.png';
 import Note from '../asstes/noteApp.png';
@@ -60,14 +60,11 @@ const PROJECTS = [
     featured: true,
     description:
       'Full-stack exam platform featuring timed CBT tests, auto-submission, scoring, and real-time workflows. Integrated Google Gemini API for NCERT-grounded topic questions and AI-assisted proctoring with WebRTC camera/mic telemetry, tab-switch detection, and live teacher monitoring.',
-    blueprint: {
-      icon: Sparkles,
-      badge: 'Gemini AI + WebRTC Proctoring',
-      highlights: ['NCERT-Grounded Generation', 'Live Telemetry & Tab Detection', 'Redis + PostgreSQL Engine'],
-    },
+    image: NEETCBT,
+    imageAlt: 'NEET CBT Platform preview',
     technologies: ['React.js', 'Node.js', 'PostgreSQL', 'Redis', 'Gemini API', 'Socket.IO', 'WebRTC'],
     githubUrl: 'https://github.com/Abhisek1233/neet-cbt-platform',
-    liveUrl: null,
+    liveUrl: 'https://neet-cbt-platform.vercel.app/',
   },
   {
     id: 'flock-urja-ops',
